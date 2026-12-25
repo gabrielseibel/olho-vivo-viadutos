@@ -1,0 +1,30 @@
+name: Buscar só os gastos (portal da prefeitura)
+
+# Coleta rápida dos empenhos no portal Pronim, sem montar o site: útil para conferir os dados.
+on:
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: 'Anos (separados por espaço)'
+        default: '2025 2026'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gastos
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/pronim.py --anos ${{ github.event.inputs.anos }}
+      - name: Guardar no repositório
+        run: |
+          git config user.name "olho-vivo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ingest/cache/pronim ingest/cache/sys523
+          git diff --cached --quiet || (git commit -m "gastos do portal: $(TZ=America/Sao_Paulo date +%F) [skip ci]" && git pull --rebase -X theirs -q origin main && git push)
