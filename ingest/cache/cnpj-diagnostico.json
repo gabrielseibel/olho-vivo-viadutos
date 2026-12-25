@@ -1,0 +1,31 @@
+{
+ "em": "2026-12-25T18:12:22.591Z",
+ "consultados": 629,
+ "faltavam": 201,
+ "provedores": {
+  "brasilapi": {
+   "200": 99,
+   "400": 1,
+   "429": 6,
+   "falha": 7,
+   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0000-02 inválido.\",\"type\":\"bad_request\",\"name\":\"BadRequestError\"}"
+  },
+  "minhareceita": {
+   "200": 96,
+   "400": 6,
+   "falha": 6,
+   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0000-02 inválido.\"}"
+  },
+  "cnpjws": {
+   "400": 4,
+   "429": 2,
+   "falha": 6,
+   "exemplo": "400 {\"status\":400,\"titulo\":\"Requisição inválida\",\"detalhes\":\"CNPJ inválido\",\"validacao\":[]}"
+  },
+  "receitaws": {
+   "400": 6,
+   "falha": 6,
+   "exemplo": "400 {\n  \"status\": \"ERROR\",\n  \"message\": \"CNPJ inválido\"\n}"
+  }
+ }
+}
