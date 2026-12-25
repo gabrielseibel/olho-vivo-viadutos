@@ -1,0 +1,121 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 06:17 em Brasília: gastos do portal; às terças também as fontes federais
+  workflow_dispatch:
+    inputs:
+      anos_anteriores:
+        description: 'Recoletar os anos anteriores agora? (sim/não)'
+        default: 'não'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Dia da semana
+        id: dia
+        run: echo "terca=$([ "$(TZ=America/Sao_Paulo date +%u)" = 2 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+
+      # Gastos: portal de transparência da prefeitura (Pronim TB, Cidade360), exportação pública de empenhos em XML,
+      # mês a mês (scripts/pronim.py). Responde de fora do Brasil. Roda todo dia, à mão ou num push com
+      # "[sincronizar]"; num push comum só remonta com o que já foi baixado. Se o portal falhar, fica o último bom.
+      - name: Buscar os gastos no portal da prefeitura
+        if: vars.SINCRONIZAR != 'false' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[sincronizar]'))
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          ATUAL=$(TZ=America/Sao_Paulo date +%Y)
+          python3 -u scripts/pronim.py --anos $((ATUAL-1)) $ATUAL
+
+      - name: Montar os gastos
+        id: sync
+        if: hashFiles('ingest/cache/pronim/empenhos-*.json') != ''
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          python3 -u scripts/pronim.py --so-converter --anos $(ls ingest/cache/pronim/empenhos-*.json | sed -E 's/.*-([0-9]{4})\.json/\1/')
+          for ARQ in ingest/cache/pronim/empenhos-*.json; do
+            ANO=$(basename $ARQ .json | cut -d- -f2)
+            npm run ingest -- --ano $ANO --usar-cache
+          done
+        env:
+          INGEST_CACHE_DIR: ingest/cache
+          SYS523_TENTATIVAS: '1'
+          SYS523_TIMEOUT_MS: '5000'
+          SYS523_INTERVALO_MS: '0'
+
+      # De onde vem o dinheiro: receitas que a prefeitura entrega todo mês ao Tesouro Nacional (Siconfi),
+      # postas em todos os anos e meses já montados.
+      - name: Receitas, contas, emendas, votações e educação (Tesouro, CGU, Câmara, Senado, SIOPE)
+        id: receitas
+        # leva até 45 min: roda às terças, à mão, ou num push com "[sincronizar]"; nos outros dias só os gastos
+        if: vars.SINCRONIZAR != 'false' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[sincronizar]') || (github.event_name == 'schedule' && steps.dia.outputs.terca == '1'))
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          python3 -u scripts/receitas_siconfi.py --anos 2024 2025 2026
+          python3 -u scripts/contas_siconfi.py --anos 2024 2025 2026 || echo "contas: Tesouro não respondeu, ficam as já baixadas"
+          python3 -u scripts/emendas_cgu.py || echo "emendas: Portal da Transparência não respondeu, ficam as já baixadas"
+          timeout 1200 python3 -u scripts/camara_votacoes.py --anos $(( $(date +%Y) - 1 )) $(date +%Y) || echo "votações: Câmara não respondeu, ficam as já baixadas"
+          timeout 300 python3 -u scripts/siope_fnde.py --anos 2024 2025 2026 || echo "SIOPE: FNDE não respondeu, ficam os já baixados"
+
+      # Põe receitas, contas, emendas e eleitos (já guardados em ingest/cache/) nos arquivos do site montados acima
+      - name: Juntar receitas, contas, emendas e eleitos
+        if: steps.sync.outcome == 'success' || steps.receitas.outcome != 'skipped'
+        run: npx tsx ingest/aplicar-receitas.ts
+
+      - name: Guardar o snapshot no repositório
+        if: always() && (steps.sync.outcome != 'skipped' || steps.receitas.outcome == 'success')
+        run: |
+          git config user.name "olho-vivo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/dados ingest/cache/
+          git diff --cached --quiet || (git commit -m "dados: $(TZ=America/Sao_Paulo date +%F)" && git pull --rebase -X theirs -q origin main && git push)
+
+      # Testes de unidade (regras de dados, privacidade, fotos, formato dos arquivos). Se falhar, não publica:
+      # o site continua com a versão anterior.
+      - name: Testes
+        run: npm test
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build do site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

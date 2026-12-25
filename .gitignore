@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+preview-dist
+ingest/.cache
+.env
+*.tsbuildinfo
+next-env.d.ts
+__pycache__

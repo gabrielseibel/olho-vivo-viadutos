@@ -1,0 +1,157 @@
+{
+ "ano": 2024,
+ "municipio": "Viadutos",
+ "uf": "RS",
+ "codigoTse": "89613",
+ "fonte": "Tribunal Superior Eleitoral (TSE), Repositório de Dados Eleitorais: candidaturas, votação por município e bens declarados de 2024",
+ "baixadoEm": "2026-12-25",
+ "prefeitos": [
+  {
+   "nome": "Giovan André Sperotto",
+   "nomeUrna": "André",
+   "partido": "MDB",
+   "numero": "15",
+   "votos": 2209,
+   "eleito": true,
+   "situacao": "Eleito",
+   "bens": 25424.2,
+   "pct": 60.89,
+   "vice": {
+    "nome": "Sérgio Luiz Bebber",
+    "nomeUrna": "Thileca",
+    "partido": "PP",
+    "bens": 185538.26
+   },
+   "coligacao": "VIADUTOS NO CAMINHO CERTO"
+  },
+  {
+   "nome": "Valdecir Jose Zonin",
+   "nomeUrna": "Chiquinho Zonin",
+   "partido": "PSB",
+   "numero": "40",
+   "votos": 1419,
+   "eleito": false,
+   "situacao": "Não eleito",
+   "bens": 506720.0,
+   "pct": 39.11,
+   "vice": {
+    "nome": "Celso Vilmar de Marco",
+    "nomeUrna": "Celso",
+    "partido": "PT",
+    "bens": 313450.0
+   },
+   "coligacao": "MUDA VIADUTOS"
+  }
+ ],
+ "vereadores": [
+  {
+   "nome": "Helena Irene Bonatto Basso",
+   "nomeUrna": "Irene Basso",
+   "partido": "MDB",
+   "numero": "15610",
+   "votos": 287,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 214659.2
+  },
+  {
+   "nome": "Odir Luiz Bocca",
+   "nomeUrna": "Bocca",
+   "partido": "MDB",
+   "numero": "15605",
+   "votos": 270,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 575925.11
+  },
+  {
+   "nome": "Vergilio Bicz",
+   "nomeUrna": "Polaquinho",
+   "partido": "UNIÃO",
+   "numero": "44444",
+   "votos": 251,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 229373.64
+  },
+  {
+   "nome": "Oslen Melchior Chaves",
+   "nomeUrna": "Gueto Chaves",
+   "partido": "PT",
+   "numero": "13456",
+   "votos": 235,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 962830.27
+  },
+  {
+   "nome": "Alvadi Jose Beber",
+   "nomeUrna": "Dico Beber",
+   "partido": "UNIÃO",
+   "numero": "44123",
+   "votos": 233,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 56786.15
+  },
+  {
+   "nome": "Cleiton Fernando Machajewski",
+   "nomeUrna": "Cleiton",
+   "partido": "PSB",
+   "numero": "40123",
+   "votos": 224,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 22000.0
+  },
+  {
+   "nome": "Flávio Junior Bortoletti",
+   "nomeUrna": "Flávio Bortoletti Pica-pau",
+   "partido": "MDB",
+   "numero": "15615",
+   "votos": 198,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 60465.73
+  },
+  {
+   "nome": "Roberto Cesar Piccoli",
+   "nomeUrna": "Beto",
+   "partido": "MDB",
+   "numero": "15611",
+   "votos": 198,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 95172.58
+  },
+  {
+   "nome": "Leocir Jorge Zortea",
+   "nomeUrna": "Zortea",
+   "partido": "PSB",
+   "numero": "40444",
+   "votos": 121,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 965200.0
+  }
+ ],
+ "vereadoresPorPartido": [
+  [
+   "MDB",
+   4
+  ],
+  [
+   "PSB",
+   2
+  ],
+  [
+   "UNIÃO",
+   2
+  ],
+  [
+   "PT",
+   1
+  ]
+ ],
+ "candidatosVereador": 34
+}
