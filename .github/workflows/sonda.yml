@@ -2,7 +2,7 @@ name: Sonda do portal (Pronim)
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/sonda.yml']
+    paths: ['.github/workflows/sonda.yml', 'scripts/sonda_pronim.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,15 +12,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar páginas e scripts do portal para estudo
+      - name: Exportação de empenhos num navegador sem tela
         run: |
-          B=https://webapp1-viadutos.cidade360.cloud/pronimtb
-          mkdir -p sonda && cd sonda
-          for p in "index.asp?acao=10&item=6:exp-empenhos" "index.asp?acao=3&item=11:credores" "index.asp?acao=4&item=1:salarios" "index.asp?acao=1&item=2:licitacoes" "index.asp?acao=1&item=1:contratos"; do
-            curl -s -m 60 -c c.txt -b c.txt "$B/${p%%:*}" | iconv -f latin1 -t utf-8 > "${p##*:}.html"
-          done
-          for f in script.js recaptcha.js keyboard.js; do curl -s -m 60 "$B/$f" | iconv -f latin1 -t utf-8 > "$f"; done
-          rm -f c.txt; ls -la
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+          python3 -u scripts/sonda_pronim.py; ls -la sonda
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
