@@ -1,0 +1,12 @@
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/index.asp?acao=10&item=6 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/HTM/FiltrosExportaDados.htm 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221381522&acao=BuscaFavoritos 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?acao=RetornaProdutosTB 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221381804&acao=BuscaTipoDespesas 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221382098&acao=ConsultarUnidadeCP&param1=2027|DW_LC131_FC_14|&param2=undefined&param3=undefined&param4=undefined&param5=undefined 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221382254&acao=BuscaNaturezaDespesa&param1=0&param2=2027|DW_LC131_FC_14|&param3=2027|DW_LC131_FC_14| 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221382905&acao=ConsultarUnidadeCP&param1=2026|DW_LC131_FC_13|&param2=undefined&param3=undefined&param4=undefined&param5=undefined 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/acao.asp?_=1798221383052&acao=BuscaNaturezaDespesa&param1=0&param2=2026|DW_LC131_FC_13|&param3=2026|DW_LC131_FC_13| 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/geraxml.asp?item=6&banco=DW_LC131_FC_13&exercicio=2026&dataInicial=20261101&dataFinal=20261130&unidadeGestora=-1&nmFornecedor=&TipoDespesa=0&TipoEsportacaoDados=2 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/geraxml.asp?item=6&banco=DW_LC131_FC_13&exercicio=2026&dataInicial=20261101&dataFinal=20261130&unidadeGestora=-1&nmFornecedor=&TipoDespesa=0&TipoEsportacaoDados=2 
+GET https://webapp1-viadutos.cidade360.cloud/pronimtb/dll/empenhos.zip 
