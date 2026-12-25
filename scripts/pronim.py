@@ -202,8 +202,14 @@ def descricao(e):
 def converter(ano):
     regs = json.loads((DIR / f'empenhos-{ano}.json').read_text())['empenhos']
     DIR_SYS.mkdir(parents=True, exist_ok=True)
+    for e in regs:
+        # "Folha de Pagamento Servidores" vem com CNPJ fictício (00000000000002): é a folha da prefeitura
+        if len(e['documento']) == 14 and int(e['documento']) < 1000 and MUNICIPIO:
+            e['documento'] = MUNICIPIO
+    # A Câmara de Vereadores aparece como órgão na mesma exportação: fica como entidade 2 (fora dos gastos da prefeitura)
+    ent = lambda e: 2 if re.search(r'c[aâ]mara (de vereadores|municipal)', e['orgao'] or '', re.I) else 1
     sys_emp = [{
-        'entidade': 1, 'ano': ano, 'numeroEmpenho': e['numero'], 'valor': round(e['empenhado'] - e['anulado'], 2),
+        'entidade': ent(e), 'ano': ano, 'numeroEmpenho': e['numero'], 'valor': round(e['empenhado'] - e['anulado'], 2),
         'cpfCnpj': e['documento'], 'fonteRecurso': e['fonte'] or '', 'descricao': descricao(e),
     } for e in regs]
     (DIR_SYS / f'empenhos-{ano}.json').write_text(json.dumps(sys_emp, ensure_ascii=False))

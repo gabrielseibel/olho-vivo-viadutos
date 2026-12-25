@@ -159,7 +159,7 @@ export function TelaSalarios({ params }: { params: Params }) {
         <h1 className="text-[24px] font-extrabold leading-tight tracking-[-0.02em]">Salários</h1>
         {mes
           ? <Vazio titulo={`Folha de ${nomeMes(mes)} ainda não está no site`} texto="A folha deste mês entra numa das próximas atualizações, se o portal já a publicou. Enquanto isso, escolha outro mês no alto da tela ou veja o ano todo." />
-          : <Vazio titulo="Salários ainda não estão no site" texto="O portal da prefeitura não deixa este site buscar a folha de pagamento sozinho. Enquanto isso, veja os salários direto no portal."
+          : <Vazio titulo="Salários ainda não estão no site" texto="A folha de pagamento ainda não entrou neste site. Enquanto isso, veja os salários direto no portal da prefeitura."
               acao={<a href="https://webapp1-viadutos.cidade360.cloud/pronimtb/index.asp?acao=4&item=1" target="_blank" rel="noopener" className="inline-flex h-11 items-center rounded-xl border border-linha bg-white px-4 text-[15px] font-semibold text-marca">Abrir salários no portal</a>} />}
       </div>
     );

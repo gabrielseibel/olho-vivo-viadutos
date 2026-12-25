@@ -327,7 +327,7 @@ with sync_playwright() as p:
         pg.wait_for_url(f'**/{outro}/')
         expect(pg.locator('#destaque')).to_contain_text(str(outro))
         pg.goto(URL + f'/{outro}/salarios/', wait_until='networkidle')
-        conferir('Quem recebe quanto' in pg.locator('main').inner_text(), f'/{outro}/salarios/ não abre')
+        conferir(('Quem recebe quanto' if _PESSOAL else 'Salários ainda não estão no site') in pg.locator('main').inner_text(), f'/{outro}/salarios/ não abre')
         seletor.select_option(str(anos['padrao']))
         pg.wait_for_url(URL + '/salarios/')
         expect(pg.locator('header')).to_contain_text('Dados até' if not next(a for a in anos['anos'] if a['ano'] == anos['padrao'])['completo'] else 'Ano completo')

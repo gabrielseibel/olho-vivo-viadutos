@@ -43,10 +43,10 @@ export const SYS523 = {
 const PRONIM = 'https://webapp1-viadutos.cidade360.cloud/pronimtb';
 export const LINKS = {
   portal: `${PRONIM}/index.asp`,
-  despesas: `${PRONIM}/index.asp?acao=3&item=11`,
+  despesas: `${PRONIM}/index.asp`,
   licitacoes: `${PRONIM}/index.asp?acao=1&item=2`,
   dadosAbertos: `${PRONIM}/index.asp?acao=10&item=6`,
-  apiEmpenho: `${PRONIM}/index.asp?acao=10&item=6`,
+  apiEmpenho: '', // o Pronim não tem link direto para um empenho: o site mostra os dados abertos (exportação) no rodapé
   servidores: `${PRONIM}/index.asp?acao=4&item=1`,
 };
 
