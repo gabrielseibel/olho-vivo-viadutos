@@ -202,7 +202,7 @@ with sync_playwright() as p:
         expect(pg.get_by_text(_pref['nomeUrna'], exact=True).first).to_be_visible()
         if len(_ele['vereadores']) > 5:
             _ult = _ele['vereadores'][-1]['nomeUrna']
-            pg.get_by_text(f'Ver os outros {len(_ele["vereadores"]) - 5}').click()
+            pg.get_by_role('region', name='Quem foi eleito').get_by_text(f'Ver os outros {len(_ele["vereadores"]) - 5}').click()
             expect(pg.get_by_text(_ult).first).to_be_visible()
         if _MESES:
             pg.goto(URL + f'/{_ANOS["padrao"]}/{_MESES[-1]:02d}/', wait_until='networkidle')
