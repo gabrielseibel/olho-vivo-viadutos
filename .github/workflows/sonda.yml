@@ -1,0 +1,29 @@
+name: Sonda do portal (Pronim)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sonda.yml']
+  workflow_dispatch:
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Páginas e scripts do portal
+        run: |
+          B=https://webapp1-viadutos.cidade360.cloud/pronimtb
+          mkdir -p s && cd s
+          curl -s -m 60 -c c.txt -b c.txt "$B/index.asp" -o index.html; echo "index: $(wc -c < index.html)"
+          curl -s -m 60 -c c.txt -b c.txt "$B/index.asp?acao=10&item=6" -o exp.html; echo "exp: $(wc -c < exp.html)"
+          echo "===== scripts"; grep -oiE '<script[^>]*src="[^"]+"' index.html exp.html | sort -u
+          echo "===== forms/iframes/htm em exp.html"; grep -oiE '(<form[^>]*>|<iframe[^>]*>|[A-Za-z/]*\.htm[^"'"'"' ]*|[A-Za-z_/]*\.asp\?[^"'"'"' <]*)' exp.html | sort -u | head -80
+          echo "===== exp.html (trecho do conteúdo)"; sed -n '/Exportar/,$p' exp.html | head -c 12000
+          for f in $(grep -oiE 'src="[^"]+\.js[^"]*"' index.html exp.html | sed -E 's/.*src="([^"]+)".*/\1/' | sort -u); do
+            u="$B/$f"; case "$f" in http*) u="$f";; esac
+            curl -s -m 60 "$u" -o "$(basename "${f%%\?*}")"
+          done
+          ls -la
+          echo "===== funções e urls de exportação nos .js"
+          grep -n -iE 'export|gerar|\.asp\?|acao=|item=|csv|xls|txt' *.js 2>/dev/null | grep -iE 'export|gerar|csv|xls|txt|acao' | head -120
+          echo "===== htm de filtros"
+          for h in HTM/FiltrosExportaDados.htm htm/FiltrosExportaDados.htm; do curl -s -m 60 -c c.txt -b c.txt "$B/$h" -o filtros.htm; echo "$h: $(wc -c < filtros.htm)"; head -c 15000 filtros.htm; echo; done
