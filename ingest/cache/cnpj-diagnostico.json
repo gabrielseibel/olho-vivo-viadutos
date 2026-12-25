@@ -1,5 +1,5 @@
 {
- "em": "2026-12-25T18:32:03.675Z",
+ "em": "2026-12-25T19:50:26.109Z",
  "consultados": 624,
  "faltavam": 3,
  "provedores": {
@@ -16,7 +16,7 @@
   "cnpjws": {
    "429": 3,
    "falha": 3,
-   "exemplo": "429 {\"status\":429,\"titulo\":\"Muitas requisições\",\"detalhes\":\"Excedido o limite máximo de 3 consultas por minuto. Liberação ocorrerá em Fri Dec 25 2026 18:3"
+   "exemplo": "429 {\"status\":429,\"titulo\":\"Muitas requisições\",\"detalhes\":\"Excedido o limite máximo de 3 consultas por minuto. Liberação ocorrerá em Fri Dec 25 2026 19:5"
   },
   "receitaws": {
    "400": 3,
