@@ -1,30 +1,26 @@
 {
- "em": "2026-12-25T18:12:22.591Z",
- "consultados": 629,
- "faltavam": 201,
+ "em": "2026-12-25T18:18:10.138Z",
+ "consultados": 624,
+ "faltavam": 3,
  "provedores": {
   "brasilapi": {
-   "200": 99,
-   "400": 1,
-   "429": 6,
-   "falha": 7,
-   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0000-02 inválido.\",\"type\":\"bad_request\",\"name\":\"BadRequestError\"}"
+   "400": 3,
+   "falha": 3,
+   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0016-01 inválido.\",\"type\":\"bad_request\",\"name\":\"BadRequestError\"}"
   },
   "minhareceita": {
-   "200": 96,
-   "400": 6,
-   "falha": 6,
-   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0000-02 inválido.\"}"
+   "400": 3,
+   "falha": 3,
+   "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0016-01 inválido.\"}"
   },
   "cnpjws": {
-   "400": 4,
-   "429": 2,
-   "falha": 6,
-   "exemplo": "400 {\"status\":400,\"titulo\":\"Requisição inválida\",\"detalhes\":\"CNPJ inválido\",\"validacao\":[]}"
+   "429": 3,
+   "falha": 3,
+   "exemplo": "429 {\"status\":429,\"titulo\":\"Muitas requisições\",\"detalhes\":\"Excedido o limite máximo de 3 consultas por minuto. Liberação ocorrerá em Fri Dec 25 2026 18:1"
   },
   "receitaws": {
-   "400": 6,
-   "falha": 6,
+   "400": 3,
+   "falha": 3,
    "exemplo": "400 {\n  \"status\": \"ERROR\",\n  \"message\": \"CNPJ inválido\"\n}"
   }
  }
