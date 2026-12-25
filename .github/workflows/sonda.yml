@@ -4,26 +4,24 @@ on:
     branches: [main]
     paths: ['.github/workflows/sonda.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   sonda:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Páginas e scripts do portal
+      - uses: actions/checkout@v4
+      - name: Baixar páginas e scripts do portal para estudo
         run: |
           B=https://webapp1-viadutos.cidade360.cloud/pronimtb
-          mkdir -p s && cd s
-          curl -s -m 60 -c c.txt -b c.txt "$B/index.asp" -o index.html; echo "index: $(wc -c < index.html)"
-          curl -s -m 60 -c c.txt -b c.txt "$B/index.asp?acao=10&item=6" -o exp.html; echo "exp: $(wc -c < exp.html)"
-          echo "===== scripts"; grep -oiE '<script[^>]*src="[^"]+"' index.html exp.html | sort -u
-          echo "===== forms/iframes/htm em exp.html"; grep -oiE '(<form[^>]*>|<iframe[^>]*>|[A-Za-z/]*\.htm[^"'"'"' ]*|[A-Za-z_/]*\.asp\?[^"'"'"' <]*)' exp.html | sort -u | head -80
-          echo "===== exp.html (trecho do conteúdo)"; sed -n '/Exportar/,$p' exp.html | head -c 12000
-          for f in $(grep -oiE 'src="[^"]+\.js[^"]*"' index.html exp.html | sed -E 's/.*src="([^"]+)".*/\1/' | sort -u); do
-            u="$B/$f"; case "$f" in http*) u="$f";; esac
-            curl -s -m 60 "$u" -o "$(basename "${f%%\?*}")"
+          mkdir -p sonda && cd sonda
+          for p in "index.asp?acao=10&item=6:exp-empenhos" "index.asp?acao=3&item=11:credores" "index.asp?acao=4&item=1:salarios" "index.asp?acao=1&item=2:licitacoes" "index.asp?acao=1&item=1:contratos"; do
+            curl -s -m 60 -c c.txt -b c.txt "$B/${p%%:*}" | iconv -f latin1 -t utf-8 > "${p##*:}.html"
           done
-          ls -la
-          echo "===== funções e urls de exportação nos .js"
-          grep -n -iE 'export|gerar|\.asp\?|acao=|item=|csv|xls|txt' *.js 2>/dev/null | grep -iE 'export|gerar|csv|xls|txt|acao' | head -120
-          echo "===== htm de filtros"
-          for h in HTM/FiltrosExportaDados.htm htm/FiltrosExportaDados.htm; do curl -s -m 60 -c c.txt -b c.txt "$B/$h" -o filtros.htm; echo "$h: $(wc -c < filtros.htm)"; head -c 15000 filtros.htm; echo; done
+          for f in script.js recaptcha.js keyboard.js; do curl -s -m 60 "$B/$f" | iconv -f latin1 -t utf-8 > "$f"; done
+          rm -f c.txt; ls -la
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sonda && git commit -qm "sonda: páginas do portal [skip ci]" && git push
