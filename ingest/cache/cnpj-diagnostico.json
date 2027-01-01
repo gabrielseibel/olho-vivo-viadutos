@@ -1,10 +1,9 @@
 {
- "em": "2026-12-31T17:14:29.809Z",
+ "em": "2027-01-01T17:25:46.007Z",
  "consultados": 627,
- "faltavam": 4,
+ "faltavam": 3,
  "provedores": {
   "brasilapi": {
-   "200": 1,
    "400": 3,
    "falha": 3,
    "exemplo": "400 {\"message\":\"CNPJ 00.000.000/0016-01 inválido.\",\"type\":\"bad_request\",\"name\":\"BadRequestError\"}"
@@ -17,7 +16,7 @@
   "cnpjws": {
    "429": 3,
    "falha": 3,
-   "exemplo": "429 {\"status\":429,\"titulo\":\"Muitas requisições\",\"detalhes\":\"Excedido o limite máximo de 3 consultas por minuto. Liberação ocorrerá em Thu Dec 31 2026 17:1"
+   "exemplo": "429 {\"status\":429,\"titulo\":\"Muitas requisições\",\"detalhes\":\"Excedido o limite máximo de 3 consultas por minuto. Liberação ocorrerá em Fri Jan 01 2027 17:2"
   },
   "receitaws": {
    "400": 3,
